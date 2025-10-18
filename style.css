@@ -1,0 +1,695 @@
+:root {
+  /* Coffee Bean & Tea Leaf Inspired Colors */
+  --bg: #f9f7f4; /* Light Creamy Background - Almost white, but warmer */
+  --card: #fff; /* Crisp White for Cards/Modals */
+  --primary: #4e2a84; /* Deep Coffee Bean Purple - Main accent */
+  --secondary: #00704a; /* Rich Tea Leaf Green - Secondary accent */
+  --accent-light: #c1a8e3; /* Lighter Lavender/Purple for hover states */
+  --text: #333; /* Dark text */
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+
+nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.8); /* Slightly less opaque for better visibility against white */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+nav h1 {
+  font-weight: 700;
+  color: var(--primary); /* Primary purple for logo */
+}
+.cart-icon {
+  font-size: 22px;
+  cursor: pointer;
+  position: relative;
+}
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--secondary); /* Green for visibility on the badge */
+  color: #fff;
+  font-size: 12px;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  /* Updated gradient with coffee bean purple and creamy white */
+  background: linear-gradient(to right, var(--primary), var(--bg));
+  position: relative;
+  color: #fff; /* Text color changed to white for better contrast on background image overlay */
+  padding: 160px 20px;
+  /* Added a fallback background image and overlay */
+  background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(78, 42, 132, 0.5); /* Use Primary color for overlay */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: auto;
+}
+
+.hero h2 {
+  font-size: 3rem; /* Adjusted for hero section */
+  margin-bottom: 10px;
+  color: #fff; /* Changed to white or light color */
+  animation: fadeInUp 1s ease;
+}
+.hero p {
+  color: #f0f0f0; /* Lighter text for contrast */
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+
+.section-title {
+  text-align: center;
+  margin-top: 40px;
+  color: var(--primary); /* Primary purple */
+  font-size: 1.8rem;
+}
+
+
+.menu {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 0 20px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card-content {
+  padding: 20px;
+  text-align: center;
+}
+.card-content h3 {
+  margin-bottom: 8px;
+  color: var(--secondary); /* Tea leaf green for titles */
+}
+.price {
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+button, .cta-btn, .secondary-btn, .join-btn { /* Combined selectors for all main buttons */
+  background: var(--primary); /* Primary purple */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover, .cta-btn:hover, .secondary-btn:hover, .join-btn:hover {
+  background: var(--accent-light); /* Lighter purple/lavender */
+  transform: scale(1.05); /* Added for CTA/Join btn effect */
+}
+.cta-btn {
+  border-radius: 30px; /* Specific style for hero button */
+  padding: 12px 30px;
+  font-size: 1.1rem;
+}
+.secondary-btn {
+  border-radius: 20px; /* Specific style for secondary button */
+}
+
+
+.cart {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  padding: 20px;
+  width: 340px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 200;
+  animation: slideIn 0.4s ease;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center; /* Ensures vertical alignment */
+  justify-content: space-between;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+  padding: 5px 0;
+  background: none; /* Resetting the background from the old definition */
+}
+
+.cart-item span:first-child {
+  flex: 1;
+  text-align: left;
+}
+
+.cart-item span:nth-child(2) {
+  width: 60px;
+  text-align: right;
+}
+
+.cart-total {
+  text-align: right;
+  font-weight: 600;
+  color: var(--primary); /* Primary purple */
+  margin-top: 8px;
+}
+
+button.added {
+  background: var(--secondary); /* Green for 'Added' status */
+  transform: scale(1.05);
+}
+
+button.added::after {
+  content: ' ✓ Added';
+  font-weight: 600;
+}
+
+
+/* --- Checkout Modal Styles --- */
+.checkout {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  animation: fadeIn 0.4s ease;
+}
+
+.checkout-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  width: 90%;
+  max-width: 800px;
+  animation: popIn 0.4s ease;
+}
+
+
+.checkout-summary {
+  flex: 1;
+  /* Updated gradient with creamy background and a light version of primary */
+  background: linear-gradient(135deg, var(--bg), #fcf9ff); 
+  padding: 35px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-right: 2px solid var(--accent-light);
+}
+
+.checkout-summary h3 {
+  font-size: 1.6rem;
+  color: var(--primary); /* Primary purple */
+  margin-bottom: 5px;
+}
+
+#summaryItems {
+  flex: 1;
+  font-size: 0.95rem;
+  overflow-y: auto;
+  max-height: 250px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 4px;
+}
+
+.summary-total {
+  margin-top: 15px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--primary); /* Primary purple */
+}
+
+
+.checkout-form {
+  flex: 1;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fff;
+}
+
+.checkout-form h3 {
+  text-align: center;
+  color: var(--primary); /* Primary purple */
+  font-size: 1.6rem;
+}
+
+.checkout-form input {
+  padding: 14px 16px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.checkout-form input:focus {
+  border-color: var(--primary); /* Primary purple on focus */
+  box-shadow: 0 0 6px rgba(78, 42, 132, 0.25);
+}
+
+.checkout-form button {
+  background: var(--primary); /* Primary purple */
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  padding: 14px 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.checkout-form button:hover {
+  background: var(--accent-light); /* Light purple hover */
+  transform: translateY(-2px);
+}
+
+
+.checkout-animation {
+  display: none;
+  position: absolute;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 25px 40px;
+  border-radius: 16px;
+  animation: fadeOut 2s forwards;
+}
+
+
+@media (max-width: 700px) {
+  .checkout-container {
+    flex-direction: column;
+    width: 95%;
+  }
+  .checkout-summary {
+    border-right: none;
+    border-bottom: 2px solid var(--accent-light); /* Updated border color */
+  }
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeOut {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* --- About Section --- */
+.about {
+  padding: 80px 20px;
+  text-align: center;
+  /* Updated gradient with primary purple and creamy background */
+  background: linear-gradient(135deg, var(--primary), var(--bg)); 
+  color: #fff; /* Light color for contrast on the darker side of the gradient */
+  font-family: 'Poppins', sans-serif;
+}
+
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.about-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--secondary); /* Tea leaf green for about heading */
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.about p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text); /* Use a readable text color */
+  margin-bottom: 20px;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.4s ease;
+}
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--secondary); /* Green for toast background */
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: all 0.4s ease;
+  font-size: 14px;
+  z-index: 2000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  /* Removed var(--glass) as it's not defined, or set it to something simple */
+  background: #f7f7f7; 
+  border-radius: 12px;
+  padding: 8px;
+  transition: 0.3s ease;
+}
+
+.cart-item:hover {
+  transform: scale(1.02);
+}
+
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: #ff6961;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.remove-btn:hover {
+  transform: scale(1.3);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+#searchInput {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+#searchInput:focus {
+  border-color: var(--primary); /* Primary purple on focus */
+  box-shadow: 0 0 6px rgba(78, 42, 132, 0.2);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.minimize-btn {
+  background: transparent;
+  color: var(--primary); /* Primary purple */
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.minimize-btn:hover {
+  transform: scale(1.3);
+}
+
+.mini-cart {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--primary); /* Primary purple */
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 16px;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  z-index: 999;
+}
+.mini-cart.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero section already updated above */
+
+.featured {
+  background: #fff;
+  padding: 80px 20px;
+}
+.featured-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+  gap: 30px;
+}
+.featured-content img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+}
+.featured-text {
+  flex: 1;
+}
+.featured-text h2 {
+  color: var(--secondary); /* Tea leaf green for featured heading */
+  margin-bottom: 10px;
+}
+/* Secondary button merged into button group above */
+
+.card-content p {
+  display: none;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+.card:hover .card-content p {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+/* --- Footer --- */
+footer {
+  background: var(--primary); /* Primary purple for a rich footer */
+  color: #f9f7f4;
+  padding: 50px 20px;
+  text-align: center;
+}
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 30px;
+  max-width: 1000px;
+  margin: auto;
+  margin-bottom: 20px;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2); /* Lighter border for contrast */
+  padding-top: 10px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s, transform 1s;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .cart-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--secondary); /* Green for floating icon */
+    color: #fff;
+    padding: 14px;
+    border-radius: 50%;
+    font-size: 24px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+}
+
+/* --- Rewards Popup --- */
+.rewards-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 9999;
+}
+
+.rewards-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rewards-card {
+  background: #fff;
+  color: #333;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: popupSlide 0.5s ease;
+  position: relative;
+}
+
+@keyframes popupSlide {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.rewards-card h2 {
+  color: var(--primary); /* Primary purple */
+  margin-bottom: 10px;
+}
+
+.rewards-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  text-align: left;
+}
+
+.rewards-card li {
+  margin: 8px 0;
+}
+
+/* Join button merged into button group above */
+
+.close-reward {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #555;
+  transition: 0.2s;
+}
+.close-reward:hover {
+  color: var(--primary); /* Primary purple */
+}
+
+.highlight-item {
+  box-shadow: 0 0 25px var(--secondary); /* Green highlight */
+  transform: scale(1.05);
+  transition: all 0.4s ease;
+}

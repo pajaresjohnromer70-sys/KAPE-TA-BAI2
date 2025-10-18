@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAPE TA BAI ☕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <h1 class="logo">KAPE TA BAI ☕</h1>
+    <div class="nav-right">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="coffee">Coffee</button>
+        <button class="filter-btn" data-filter="pastry">Pastries</button>
+        <button class="filter-btn" data-filter="beverage">Beverages</button>
+        <button class="filter-btn" data-filter="drink">Drinks</button>
+        <button class="filter-btn" data-filter="food">Food</button>
+      </div>
+      <input type="text" id="searchInput" placeholder="Search menu..." />
+      <div class="cart-icon" id="cartBtn">🛒<span class="cart-count" id="cartCount">0</span></div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Wake Up. Sip. Smile.</h2>
+      <p>Your daily dose of happiness, freshly brewed from the heart of Cebu.</p>
+      <button class="cta-btn" id="orderNowBtn">Order Now</button>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="featured-content">
+      <img src="feature.jpg" alt="Featured Coffee">
+      <div class="featured-text">
+        <h2>✨ Featured Blend: “Bai Brew”</h2>
+        <p>Our signature roast — smooth, bold, and slightly nutty. 
+        Perfectly balanced to capture the warmth of Filipino mornings.</p>
+        <button class="secondary-btn" id="tryItBtn">Try It Today</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-container">
+      <h2>Our Story</h2>
+      <p>
+        At <strong>Kape Ta Bai</strong>, every sip tells a story of comfort and craft. 
+        We take pride in brewing from the finest beans — from bold espressos to velvety lattes — 
+        each cup rich in aroma, warmth, and soul.
+      </p>
+      <p>
+        Our pastries are baked fresh each morning, designed to delight with every bite — 
+        from golden croissants and delicate danishes to soft ensaymadas and decadent chocolate muffins.
+      </p>
+      <p>
+        Now, we’ve expanded to offer a full experience — refreshing beverages, delicious comfort food, 
+        and signature drinks crafted with the same passion that fills our cups.
+      </p>
+    </div>
+  </section>
+
+  <!-- COFFEE MENU -->
+  <h2 class="section-title">☕ Coffee Menu</h2>
+  <section class="menu" id="coffeeMenu"></section>
+
+  <!-- PASTRIES MENU -->
+  <h2 class="section-title">🥐 Pastries</h2>
+  <section class="menu" id="pastryMenu"></section>
+
+  <!-- BEVERAGES MENU -->
+  <h2 class="section-title">🧋 Beverages</h2>
+  <section class="menu" id="beverageMenu"></section>
+
+  <!-- DRINKS MENU -->
+  <h2 class="section-title">🍹 Drinks</h2>
+  <section class="menu" id="drinkMenu"></section>
+
+  <!-- FOOD MENU -->
+  <h2 class="section-title">🍽️ Food</h2>
+  <section class="menu" id="foodMenu"></section>
+
+  <!-- CART -->
+  <div class="cart" id="cart">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="minimizeCart" class="minimize-btn">–</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-buttons">
+      <button class="remove-all" id="removeAllBtn">Remove All</button>
+      <button class="buy-all" id="buyAllBtn">Buy All</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div class="checkout" id="checkoutModal">
+    <div class="checkout-container">
+      <div class="checkout-summary">
+        <h3>Your Order</h3>
+        <div id="summaryItems"></div>
+        <div class="summary-total" id="summaryTotal">Total: ₱0.00</div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h3>Customer Details</h3>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Address" required>
+        <button type="submit">Confirm Purchase</button>
+      </form>
+    </div>
+    <div class="checkout-animation" id="checkoutAnimation">✅ Purchase Successful!</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>KAPE TA BAI ☕</h3>
+        <p>Serving joy in every cup.</p>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p>123 Coffee Street, Cebu City<br>Open daily: 7AM – 10PM</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <p>📘 Facebook | 📸 Instagram | 🕊 X</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Kape Ta Bai. All rights reserved.</p>
+  </footer>
+
+  <div id="miniCart" class="mini-cart">Item added to cart 🛒</div>
+
+  <div class="rewards-popup" id="rewardsPopup">
+    <div class="rewards-card">
+      <button class="close-reward" id="closeReward">&times;</button>
+      <h2>🎁 Kape Ta Bai Rewards</h2>
+      <p>Join our loyalty program and earn <strong>1 point</strong> for every ₱50 spent!</p>
+      <ul>
+        <li>☕ 10 points = Free Espresso</li>
+        <li>🥐 20 points = Free Pastry</li>
+        <li>🎉 30 points = Free Drink + Pastry Combo</li>
+      </ul>
+      <button class="join-btn" id="joinRewardBtn">Join Now</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
